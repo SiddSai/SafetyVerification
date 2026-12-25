@@ -1,0 +1,8 @@
+datasets>=3.0,<5
+openai>=1.50,<3
+transformers>=4.51,<5
+accelerate>=1.0,<2
+peft>=0.14,<1
+trl>=0.17,<1
+torch>=2.5
+safetensors>=0.4

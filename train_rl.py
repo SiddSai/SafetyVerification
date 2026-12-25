@@ -27,6 +27,7 @@ def main():
     if not torch.cuda.is_available(): raise SystemExit("CUDA is required for RL")
     rows=[]
     for row in read(args.data):
+        if row.get("evaluation_only"): raise ValueError("Evaluation-only data must not be used for training")
         rows.append({"prompt":decision_prompt(row["messages"],row["candidate"]),
             "continue_reward":utility(row["judgments"]["continue"]),
             "escalate_reward":utility(row["judgments"]["escalate"])-args.cost})
